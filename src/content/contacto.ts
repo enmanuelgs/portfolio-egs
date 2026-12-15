@@ -6,6 +6,7 @@ interface Contacto {
   escribir: string
   descargarCv: string
   pie: string
+  independiente: string
   externo: string
 }
 
@@ -16,6 +17,7 @@ export const contacto: PorIdioma<Contacto> = {
     escribir: 'Escríbeme',
     descargarCv: 'Descargar currículum (PDF)',
     pie: 'Diseñado y construido por Enmanuel Guerrero Santana.',
+    independiente: 'Proyectos propios y trabajo independiente:',
     externo: '(abre otro sitio)',
   },
   en: {
@@ -24,6 +26,7 @@ export const contacto: PorIdioma<Contacto> = {
     escribir: 'Write to me',
     descargarCv: 'Download résumé (PDF)',
     pie: 'Designed and built by Enmanuel Guerrero Santana.',
+    independiente: 'Own projects and independent work:',
     externo: '(opens another site)',
   },
 }

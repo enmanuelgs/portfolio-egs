@@ -8,6 +8,8 @@ export const site = {
   links: {
     github: 'https://github.com/enmanuelgs',
     linkedin: 'https://www.linkedin.com/in/enmanuel-guerrero-698b80247/',
+    /** Sitio de proyectos propios y trabajo independiente; el pie lo enlaza de forma discreta. */
+    independiente: { es: 'https://eguerrero.dev/', en: 'https://eguerrero.dev/en/' },
   },
 } as const
 

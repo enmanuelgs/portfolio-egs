@@ -133,3 +133,17 @@ describe('detalles de usabilidad', () => {
     expect(screen.getAllByText('Repositorio privado.')).toHaveLength(3)
   })
 })
+
+describe('pie: enlace discreto al sitio independiente', () => {
+  it.each([
+    ['es', 'Proyectos propios y trabajo independiente:', 'https://eguerrero.dev/'],
+    ['en', 'Own projects and independent work:', 'https://eguerrero.dev/en/'],
+  ] as const)('en %s lo presenta como "%s" y lleva al sitio en el mismo idioma', (idioma, texto, href) => {
+    const { container } = pagina(idioma)
+    const pie = container.querySelector('footer.pie')!
+    expect(pie).toHaveTextContent(texto)
+    const enlace = within(pie as HTMLElement).getByRole('link', { name: /eguerrero\.dev/ })
+    expect(enlace).toHaveAttribute('href', href)
+    expect(enlace.getAttribute('rel')).toBe('noopener noreferrer')
+  })
+})
