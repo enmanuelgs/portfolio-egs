@@ -1,0 +1,3 @@
+{
+  "redirects": [{ "source": "/:path*", "destination": "https://enmanuelguerrero.com/:path*", "permanent": true }]
+}

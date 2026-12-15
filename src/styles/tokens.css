@@ -1,0 +1,40 @@
+/*
+  Design tokens. Paleta de la marca de Enmanuel Guerrero y fondo elegido (opcion 6): zonas de identidad en azul royal
+  (panel, contacto) y contenido en blanco. Este archivo es el unico lugar donde viven los colores.
+*/
+:root {
+  --font: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Primitivos de la marca */
+  --royal: #002773;
+  --turquoise: #43cabc;
+  --electric: #1d8af4;
+  --petroleum: #357c95;
+  --white: #ffffff;
+
+  /* Roles: contenido sobre blanco */
+  --bg: var(--white);
+  --text: #1a3d81;
+  --heading: var(--royal);
+  --muted: #4c6c87;
+  --link: var(--petroleum); /* Acento de texto sobre blanco: el turquesa no da contraste */
+  --link-on-soft: #2c6a80; /* Petroleo oscurecido: 5,3:1 sobre --soft (el petroleo da 4,2:1) */
+  --soft: #f0f2f7;
+  --tint: #e4e9f2;
+  --line: #dbe0eb;
+  --focus: var(--electric);
+
+  /* Roles: zonas de identidad en royal */
+  --ink: var(--royal);
+  --on-ink: var(--white);
+  --on-ink-muted: #ccd4e3;
+  --on-ink-accent: var(--turquoise);
+  --on-ink-line: #14387e;
+  --cta: var(--turquoise);
+  --on-cta: var(--royal);
+
+  /* Medidas */
+  --panel-w: 536px;
+  --radius: 10px;
+  --radius-sm: 6px;
+}

@@ -12,6 +12,14 @@ dist
 dist-ssr
 *.local
 
+# Variables de entorno y reportes de pruebas
+.env
+.env.*
+!.env.example
+coverage
+test-results
+playwright-report
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -22,3 +30,13 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.vercel
+
+# Cloudflare Wrangler
+.wrangler
+.dev.vars*
+!.dev.vars.example
+
+# Configuracion local de Claude Code
+.claude/
