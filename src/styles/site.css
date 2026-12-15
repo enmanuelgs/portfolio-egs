@@ -524,8 +524,18 @@
 }
 
 .pie {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   color: var(--muted);
   font-size: 0.75rem;
+}
+
+.pie a {
+  display: inline-block;
+  padding: 4px 0;
+  color: var(--link);
+  text-underline-offset: 3px;
 }
 
 /* ---------- Tablet: tarjetas en dos columnas ---------- */

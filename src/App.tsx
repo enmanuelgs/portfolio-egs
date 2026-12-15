@@ -6,11 +6,14 @@ import { Proyectos } from './components/Proyectos'
 import { Sobre } from './components/Sobre'
 import { contacto } from './content/contacto'
 import { panel } from './content/panel'
-import { useTextos } from './i18n/idioma'
+import { EnlaceExterno } from './components/EnlaceExterno'
+import { site } from './config/site'
+import { useIdioma, useTextos } from './i18n/idioma'
 
 export default function App() {
   const t = useTextos(panel)
   const c = useTextos(contacto)
+  const idioma = useIdioma()
   return (
     <>
       <a className="saltar" href="#contenido">
@@ -26,6 +29,9 @@ export default function App() {
           <Contacto />
           <footer className="pie">
             <p>{c.pie}</p>
+            <p>
+              {c.independiente} <EnlaceExterno href={site.links.independiente[idioma]}>eguerrero.dev</EnlaceExterno>
+            </p>
           </footer>
         </main>
       </div>
