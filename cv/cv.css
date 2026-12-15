@@ -1,0 +1,18 @@
+/* CV de una columna, texto real y encabezados estandar: lo leen los ATS y los buscadores. Sin tablas ni imagenes. */
+@page { size: Letter; margin: 0.6in 0.65in; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.38; color: #111; }
+h1 { margin: 0; font-size: 20pt; color: #002773; }
+.puesto { margin: 2px 0 0; font-size: 11.5pt; font-weight: bold; color: #002773; }
+.contacto { margin: 4px 0 0; font-size: 9.5pt; }
+.contacto a { color: #111; text-decoration: none; }
+h2 { margin: 12px 0 5px; padding-bottom: 2px; font-size: 10.5pt; letter-spacing: 0.5px; color: #002773; border-bottom: 1px solid #002773; }
+p { margin: 0; }
+.entrada { margin: 0 0 7px; break-inside: avoid; }
+.linea { display: flex; justify-content: space-between; gap: 12px; }
+.linea strong { color: #000; }
+.fecha { flex: none; white-space: nowrap; }
+.sub { font-style: italic; }
+ul { margin: 2px 0 0; padding-left: 16px; }
+li { margin: 1px 0; }
+.grupo { margin: 3px 0 0; }
