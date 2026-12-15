@@ -105,3 +105,15 @@ describe('coherencia con lo visible', () => {
     expect(leer('public/sitemap.xml')).toContain(`<lastmod>${ACTUALIZADO}</lastmod>`)
   })
 })
+
+describe('analitica de Cloudflare en la CSP', () => {
+  const csp = readFileSync(resolve(raiz, 'public/_headers'), 'utf8').match(/Content-Security-Policy: (.*)/)![1]
+  const directiva = (nombre: string) => csp.split(';').map((d) => d.trim()).find((d) => d.startsWith(`${nombre} `))!
+
+  it('permite solo el script y el envio de datos de Web Analytics, nada mas de terceros', () => {
+    // Solo el archivo del script (Cloudflare lo sirve como /beacon.min.js/<version>), no todo el dominio.
+    expect(directiva('script-src')).toBe("script-src 'self' https://static.cloudflareinsights.com/beacon.min.js https://static.cloudflareinsights.com/beacon.min.js/")
+    expect(directiva('connect-src')).toBe("connect-src 'self' https://cloudflareinsights.com")
+    for (const nombre of ['style-src', 'img-src', 'font-src', 'frame-ancestors']) expect(directiva(nombre)).not.toMatch(/https?:/)
+  })
+})
