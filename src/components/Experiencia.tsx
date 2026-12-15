@@ -7,7 +7,7 @@ function LogoInstitucion({ logo }: { logo?: Logo }) {
   if (!logo) return null
   return (
     <span className={`logo-inst logo-inst--${logo.fondo}`}>
-      <img src={logo.src} alt={logo.alt} width="56" height="30" loading="lazy" />
+      <img src={logo.src} alt={logo.alt} width="104" height="55" loading="lazy" />
     </span>
   )
 }
@@ -23,14 +23,13 @@ export function Experiencia() {
       <ol className="tarjetas">
         {t.puestos.map((p) => (
           <li key={`${p.lugar}-${p.fechas}`} className="tarjeta">
-            <p className="tarjeta__fechas">{p.fechas}</p>
+            <div className="tarjeta__lado">
+              <p className="tarjeta__fechas">{p.fechas}</p>
+              <LogoInstitucion logo={p.logo} />
+            </div>
             <div>
-              <div className="tarjeta__cabeza">
-                <LogoInstitucion logo={p.logo} />
-                <h3 className="tarjeta__titulo">
-                  {p.cargo} · {p.lugar}
-                </h3>
-              </div>
+              <h3 className="tarjeta__titulo">{p.cargo}</h3>
+              <p className="tarjeta__lugar">{p.lugar}</p>
               <p className="tarjeta__texto">{p.descripcion}</p>
               <Etiquetas items={p.etiquetas} />
             </div>

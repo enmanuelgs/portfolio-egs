@@ -32,7 +32,7 @@ export const experiencia: PorIdioma<Experiencia> = {
       {
         fechas: 'Ago 2026 — Hoy',
         cargo: 'Técnico de Programación',
-        lugar: 'ITLA',
+        lugar: 'Instituto Tecnológico de Las Américas (ITLA)',
         logo: { ...ITLA, alt: 'Logo del ITLA' },
         descripcion: 'APIs en .NET 10 con Clean Architecture, EF Core, SQL Server, JWT y SSO. Angular con SignalR. Revisiones de seguridad y CI/CD en Azure DevOps.',
         etiquetas: ['.NET 10', 'Angular', 'SQL Server', 'Azure DevOps'],
@@ -40,7 +40,7 @@ export const experiencia: PorIdioma<Experiencia> = {
       {
         fechas: 'Abr — Jul 2026',
         cargo: 'Desarrollador de Software (pasantía)',
-        lugar: 'MINERD',
+        lugar: 'Ministerio de Educación de la República Dominicana (MINERD)',
         logo: { ...MINERD, alt: 'Logo del MINERD' },
         descripcion: 'Backend con .NET 8, CQRS y MediatR; interfaces con React 19, TypeScript, SWR y MUI.',
         etiquetas: ['.NET 8', 'CQRS', 'React 19', 'TypeScript'],
@@ -61,7 +61,7 @@ export const experiencia: PorIdioma<Experiencia> = {
       {
         fechas: 'Aug 2026 — Present',
         cargo: 'Programming Technician',
-        lugar: 'ITLA',
+        lugar: 'Instituto Tecnológico de Las Américas (ITLA)',
         logo: { ...ITLA, alt: 'ITLA logo' },
         descripcion: 'APIs in .NET 10 with Clean Architecture, EF Core, SQL Server, JWT and SSO. Angular with SignalR. Security reviews and CI/CD in Azure DevOps.',
         etiquetas: ['.NET 10', 'Angular', 'SQL Server', 'Azure DevOps'],
@@ -69,7 +69,7 @@ export const experiencia: PorIdioma<Experiencia> = {
       {
         fechas: 'Apr — Jul 2026',
         cargo: 'Software Developer (internship)',
-        lugar: 'MINERD',
+        lugar: 'Ministry of Education of the Dominican Republic (MINERD)',
         logo: { ...MINERD, alt: 'MINERD logo' },
         descripcion: 'Backend with .NET 8, CQRS and MediatR; interfaces with React 19, TypeScript, SWR and MUI.',
         etiquetas: ['.NET 8', 'CQRS', 'React 19', 'TypeScript'],

@@ -315,10 +315,12 @@
   font-weight: 600;
 }
 
-.tarjeta__cabeza {
+/* Columna de las fechas: el logo de la institucion va debajo. */
+.tarjeta__lado {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .tarjeta__titulo {
@@ -326,6 +328,12 @@
   font-size: 1.0625rem;
   font-weight: 600;
   line-height: 1.35;
+}
+
+.tarjeta__lugar {
+  margin-top: 2px;
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
 .tarjeta__texto {
@@ -386,8 +394,8 @@
 
 .logo-inst {
   flex: none;
-  width: 64px;
-  height: 40px;
+  width: 128px;
+  height: 72px;
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -395,7 +403,7 @@
 }
 
 .logo-inst img {
-  width: 52px;
+  width: 104px;
   height: auto;
 }
 
@@ -551,7 +559,8 @@
 
 /* ---------- Escritorio: panel fijo a la izquierda ---------- */
 
-@media (min-width: 1200px) {
+/* Desde 1024 px CSS: cubre laptops de 1366 y 1536 px con el escalado de Windows al 125 %. */
+@media (min-width: 1024px) {
   .layout {
     display: grid;
     grid-template-columns: clamp(400px, 38vw, var(--panel-w)) minmax(0, 1fr);
@@ -589,21 +598,6 @@
     padding: 4px 0;
   }
 
-  /* Pantallas bajas: el resumen repite "Sobre mi"; se oculta para que los botones de contacto se vean sin scroll. */
-  @media (max-height: 840px) {
-    .panel__resumen {
-      display: none;
-    }
-  }
-
-  /* Laptops de 768 px con la barra del navegador: tambien la foto y el stack (el stack se repite en cada puesto). */
-  @media (max-height: 720px) {
-    .panel__foto,
-    .panel .etiquetas {
-      display: none;
-    }
-  }
-
   .panel__pie {
     margin-top: auto;
     padding: clamp(20px, 3vh, 40px) 0 clamp(24px, 5vh, 56px);
@@ -631,5 +625,68 @@
 
   .enlace-flecha {
     margin-left: 24px;
+  }
+}
+
+/*
+  Ajustes para que el panel quepa sin moverse. Van despues de las reglas base para ganarles.
+  El resumen y el stack se repiten en "Sobre mi" y en cada puesto, asi que son lo primero que se oculta.
+*/
+
+/* Panel angosto (1024-1199 px): el stack ocupa muchas filas y el nombre baja a dos lineas. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .panel__resumen,
+  .panel .etiquetas,
+  .panel__foto {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 960px) {
+  .panel__resumen {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 800px) {
+  .panel__foto {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 720px) {
+  .panel .etiquetas {
+    display: none;
+  }
+}
+
+/* Pantallas muy bajas (1366x768 al 125 %): menos aire. */
+@media (min-width: 1024px) and (max-height: 660px) {
+  .panel__arriba {
+    margin-bottom: 12px;
+  }
+
+  .panel__lugar {
+    display: none;
+  }
+
+  .menu {
+    margin-top: 8px;
+  }
+
+  .menu a {
+    padding: 2px 0;
+  }
+
+  .panel__pie {
+    gap: 10px;
+    padding: 12px 0 16px;
+  }
+}
+
+/* Lo minimo: GitHub, LinkedIn y el correo tambien estan en Contacto. */
+@media (min-width: 1024px) and (max-height: 560px) {
+  .panel__enlaces {
+    display: none;
   }
 }
