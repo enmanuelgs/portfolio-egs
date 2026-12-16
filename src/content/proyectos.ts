@@ -32,6 +32,7 @@ interface Proyectos {
 const HORAVIA_APP = 'https://horavia.eguerrero.dev'
 const HORAVIA_PAGINA = 'https://eguerrero.dev/horavia/'
 const GH = 'https://github.com/enmanuelgs'
+const COTEJA_APP = 'https://coteja.eguerrero.dev'
 
 export const proyectos: PorIdioma<Proyectos> = {
   es: {
@@ -42,16 +43,15 @@ export const proyectos: PorIdioma<Proyectos> = {
         descripcion: 'Agenda de citas en línea para negocios, con agenda en vivo y avisos por correo. En producción.',
         imagen: { src: '/img/horavia.webp', alt: 'Página de reservas de Horavia' },
         enlaces: [
-          { texto: 'Abrir la app', href: HORAVIA_APP },
+          { texto: 'Abrir Horavia', href: HORAVIA_APP },
           { texto: 'Ver la página', href: HORAVIA_PAGINA },
         ],
       },
       {
         nombre: 'Coteja · web y Android',
-        descripcion: 'Tareas, calendario y finanzas personales, sincronizadas entre la web y Android y conectadas a Google y Outlook.',
+        descripcion: 'Tareas, calendario y finanzas personales: web publicada, app Android sincronizada con ella, calendario de Google y un servidor MCP para usarla desde asistentes de IA.',
         imagen: { src: '/img/coteja.webp', alt: 'Pantalla de Tareas en Coteja' },
-        enlaces: [],
-        nota: 'Repositorio privado.',
+        enlaces: [{ texto: 'Abrir Coteja', href: COTEJA_APP }],
       },
       {
         nombre: 'Ventas, inventario y fiados',
@@ -86,16 +86,15 @@ export const proyectos: PorIdioma<Proyectos> = {
         descripcion: 'Online appointment booking for businesses, with a live schedule and email notifications. In production.',
         imagen: { src: '/img/horavia.webp', alt: 'Horavia booking page' },
         enlaces: [
-          { texto: 'Open the app', href: HORAVIA_APP },
-          { texto: 'See the page', href: HORAVIA_PAGINA },
+          { texto: 'Open Horavia (in Spanish)', href: HORAVIA_APP },
+          { texto: 'See its page (in Spanish)', href: HORAVIA_PAGINA },
         ],
       },
       {
         nombre: 'Coteja · web and Android',
-        descripcion: 'Personal tasks, calendar and finances, synced between the web and Android and connected to Google and Outlook.',
+        descripcion: 'Personal tasks, calendar and finances: a live web app, an Android app synced with it, Google Calendar and an MCP server to use it from AI assistants.',
         imagen: { src: '/img/coteja.webp', alt: 'Tasks screen in Coteja' },
-        enlaces: [],
-        nota: 'Private repository.',
+        enlaces: [{ texto: 'Open Coteja (in Spanish)', href: COTEJA_APP }],
       },
       {
         nombre: 'Sales, inventory and store credit',
