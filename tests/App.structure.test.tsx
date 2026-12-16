@@ -85,7 +85,7 @@ describe('estructura de la portada (caja negra)', () => {
 
   it('Horavia enlaza a la app y a su pagina; los otros destacados no tienen enlaces rotos', () => {
     pagina()
-    expect(screen.getByRole('link', { name: /Abrir la app/ })).toHaveAttribute('href', 'https://horavia.eguerrero.dev')
+    expect(screen.getByRole('link', { name: /Abrir Horavia/ })).toHaveAttribute('href', 'https://horavia.eguerrero.dev')
     expect(screen.getByRole('link', { name: /Ver la página/ })).toHaveAttribute('href', 'https://eguerrero.dev/horavia/')
   })
 
@@ -128,9 +128,10 @@ describe('detalles de usabilidad', () => {
     expect(new Set(textos)).toEqual(new Set(['Descargar currículum (PDF)']))
   })
 
-  it('los destacados sin enlace explican que el repositorio es privado', () => {
+  it('los destacados sin enlace explican que el repositorio es privado; Coteja, publicada, enlaza a la app', () => {
     pagina()
-    expect(screen.getAllByText('Repositorio privado.')).toHaveLength(3)
+    expect(screen.getAllByText('Repositorio privado.')).toHaveLength(2)
+    expect(screen.getByRole('link', { name: /Abrir Coteja/ })).toHaveAttribute('href', 'https://coteja.eguerrero.dev')
   })
 })
 
