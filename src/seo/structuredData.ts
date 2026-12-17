@@ -39,7 +39,8 @@ export function buildStructuredData(idioma: Idioma = 'es') {
         url,
         inLanguage: idioma,
         isPartOf: { '@id': `${site.url}/#sitio` },
-        dateModified: ACTUALIZADO,
+        // Google pide fecha y hora con zona (ISO 8601 completo); la fecha sola da aviso en Search Console.
+        dateModified: `${ACTUALIZADO}T00:00:00-04:00`,
         primaryImageOfPage: { '@id': fotoId },
         mainEntity: { '@id': personId },
       },
