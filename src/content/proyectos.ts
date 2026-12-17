@@ -55,7 +55,7 @@ export const proyectos: PorIdioma<Proyectos> = {
       },
       {
         nombre: 'Ventas, inventario y fiados',
-        descripcion: 'Punto de venta con inventario por sucursal, cuentas por cobrar, caja y auditoría, pensado para vender sin internet.',
+        descripcion: 'Punto de venta con inventario por sucursal, cuentas por cobrar, caja y auditoría, pensado para vender con o sin internet.',
         imagen: { src: '/img/ventas.webp', alt: 'Resumen del día del punto de venta' },
         enlaces: [],
         nota: 'Repositorio privado.',
@@ -98,7 +98,7 @@ export const proyectos: PorIdioma<Proyectos> = {
       },
       {
         nombre: 'Sales, inventory and store credit',
-        descripcion: 'Point of sale with per-branch inventory, accounts receivable, cash register and auditing, built to keep selling offline.',
+        descripcion: 'Point of sale with per-branch inventory, accounts receivable, cash register and auditing, built to sell online or offline.',
         imagen: { src: '/img/ventas.webp', alt: 'Daily summary of the point of sale' },
         enlaces: [],
         nota: 'Private repository.',
