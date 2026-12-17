@@ -103,6 +103,10 @@ describe('coherencia con lo visible', () => {
   it('el sitemap y ProfilePage.dateModified llevan la misma fecha', async () => {
     const { ACTUALIZADO } = await import('../src/seo/structuredData')
     expect(leer('public/sitemap.xml')).toContain(`<lastmod>${ACTUALIZADO}</lastmod>`)
+    // Search Console marca como no valida una fecha sin hora ni zona.
+    const perfil = buildStructuredData('es')['@graph'].find((n) => n['@type'] === 'ProfilePage') as { dateModified: string }
+    expect(perfil.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/)
+    expect(perfil.dateModified.startsWith(ACTUALIZADO)).toBe(true)
   })
 
   it('la foto grande existe, es la imagen de la persona y de la pagina, y va en el sitemap', async () => {
