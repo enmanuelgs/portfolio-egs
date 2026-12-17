@@ -104,6 +104,22 @@ describe('coherencia con lo visible', () => {
     const { ACTUALIZADO } = await import('../src/seo/structuredData')
     expect(leer('public/sitemap.xml')).toContain(`<lastmod>${ACTUALIZADO}</lastmod>`)
   })
+
+  it('la foto grande existe, es la imagen de la persona y de la pagina, y va en el sitemap', async () => {
+    const { FOTO } = await import('../src/seo/structuredData')
+    expect(existsSync(resolve(raiz, `public${FOTO.src}`))).toBe(true)
+    const grafo = buildStructuredData('es')['@graph']
+    const persona = grafo.find((n) => n['@type'] === 'Person') as { image: { '@id': string; url: string; width: number } }
+    const perfil = grafo.find((n) => n['@type'] === 'ProfilePage') as { primaryImageOfPage: { '@id': string } }
+    expect(persona.image.url).toBe(`https://enmanuelguerrero.com${FOTO.src}`)
+    expect(persona.image.width).toBeGreaterThanOrEqual(1200)
+    expect(perfil.primaryImageOfPage['@id']).toBe(persona.image['@id'])
+    expect(leer('public/sitemap.xml')).toContain(`<image:loc>https://enmanuelguerrero.com${FOTO.src}</image:loc>`)
+  })
+
+  it('hay /favicon.ico (Google lo pide cuando no lee los <link rel="icon">)', () => {
+    expect(existsSync(resolve(raiz, 'public/favicon.ico'))).toBe(true)
+  })
 })
 
 describe('analitica de Cloudflare en la CSP', () => {

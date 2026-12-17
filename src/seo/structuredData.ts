@@ -3,7 +3,10 @@ import { panel, STACK } from '../content/panel'
 import type { Idioma } from '../i18n/idioma'
 
 /** Fecha de la ultima revision del contenido (ProfilePage.dateModified); cambiarla junto con el sitemap. */
-export const ACTUALIZADO = '2026-12-15'
+export const ACTUALIZADO = '2026-12-17'
+
+/** Foto de perfil grande para buscadores; la del panel es una copia chica de esta. */
+export const FOTO = { src: '/img/enmanuel-guerrero.jpg', lado: 1200 } as const
 
 /**
  * Datos estructurados (schema.org). Esta es la ficha principal de la persona: eguerrero.dev apunta a este @id.
@@ -11,6 +14,7 @@ export const ACTUALIZADO = '2026-12-15'
  */
 export function buildStructuredData(idioma: Idioma = 'es') {
   const personId = `${site.url}/#persona`
+  const fotoId = `${site.url}/#foto`
   const url = `${site.url}${portada[idioma]}`
   const itla = {
     '@type': 'EducationalOrganization',
@@ -36,6 +40,7 @@ export function buildStructuredData(idioma: Idioma = 'es') {
         inLanguage: idioma,
         isPartOf: { '@id': `${site.url}/#sitio` },
         dateModified: ACTUALIZADO,
+        primaryImageOfPage: { '@id': fotoId },
         mainEntity: { '@id': personId },
       },
       {
@@ -46,7 +51,16 @@ export function buildStructuredData(idioma: Idioma = 'es') {
         alternateName: 'Enmanuel Guerrero Santana',
         givenName: 'Enmanuel',
         familyName: 'Guerrero Santana',
-        image: `${site.url}/img/enmanuel-guerrero.webp`,
+        // Foto grande (1200 px): Google pide imagenes amplias para mostrarlas junto al nombre.
+        image: {
+          '@type': 'ImageObject',
+          '@id': fotoId,
+          url: `${site.url}${FOTO.src}`,
+          contentUrl: `${site.url}${FOTO.src}`,
+          width: FOTO.lado,
+          height: FOTO.lado,
+          caption: site.name,
+        },
         url: `${site.url}/`,
         jobTitle: panel[idioma].puesto,
         description: panel[idioma].resumen,
