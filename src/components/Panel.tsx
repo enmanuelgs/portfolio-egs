@@ -5,6 +5,7 @@ import { useIdioma, useTextos } from '../i18n/idioma'
 import { useSeccionActiva } from '../hooks/useSeccionActiva'
 import { EnlaceExterno } from './EnlaceExterno'
 import { Etiquetas } from './Etiquetas'
+import { FOTO } from '../seo/structuredData'
 
 /** Panel de identidad (royal): fijo a la izquierda en escritorio, cabecera en tablet y celular. */
 export function Panel() {
@@ -25,7 +26,16 @@ export function Panel() {
             {t.otroIdioma}
           </a>
         </div>
-        <img className="panel__foto" src="/img/enmanuel-guerrero.webp" alt={t.fotoAlt} width="80" height="80" />
+        {/* La de 1200 nunca la baja el navegador a 80 px; esta en srcset para que Google vea en la pagina la foto grande del JSON-LD. */}
+        <img
+          className="panel__foto"
+          src="/img/enmanuel-guerrero.webp"
+          srcSet={`/img/enmanuel-guerrero.webp 240w, ${FOTO.src} ${FOTO.lado}w`}
+          sizes="80px"
+          alt={t.fotoAlt}
+          width="80"
+          height="80"
+        />
         <h1 className="panel__nombre">{site.name}</h1>
         <p className="panel__puesto">{t.puesto}</p>
         <p className="panel__lugar">{t.lugar}</p>

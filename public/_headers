@@ -16,6 +16,8 @@
 # Imagenes, iconos y curriculums pueden cambiar sin cambiar de nombre: se revisan una vez al dia.
 /img/*
   Cache-Control: public, max-age=86400
+/favicon.ico
+  Cache-Control: public, max-age=86400
 /og.png
   Cache-Control: public, max-age=86400
 /og-en.png

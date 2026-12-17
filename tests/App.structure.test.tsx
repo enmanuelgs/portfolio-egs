@@ -81,6 +81,10 @@ describe('estructura de la portada (caja negra)', () => {
     }
     // En el panel el logo es decorativo; la foto se describe (une la imagen con la persona).
     for (const img of container.querySelectorAll('header img')) expect(img.getAttribute('alt')).toBe(img.classList.contains('panel__foto') ? 'Enmanuel Guerrero, desarrollador full stack' : '')
+    // La foto grande del JSON-LD tambien esta en la pagina (srcset), sin que el navegador la descargue a 80 px.
+    const foto = container.querySelector('.panel__foto')!
+    expect(foto.getAttribute('srcset')).toContain('/img/enmanuel-guerrero.jpg 1200w')
+    expect(foto.getAttribute('sizes')).toBe('80px')
   })
 
   it('Horavia enlaza a la app y a su pagina; los otros destacados no tienen enlaces rotos', () => {
